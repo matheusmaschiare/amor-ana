@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para você 💌</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- =============================================
+       PARTÍCULAS FLUTUANTES DE FUNDO
+  ============================================= -->
+  <div class="particles" id="particles"></div>
+
+  <!-- =============================================
+       TELA DE CAPA
+       Primeira coisa que aparece ao abrir o site
+  ============================================= -->
+  <section class="cover" id="cover">
+    <div class="cover__inner">
+
+      <div class="cover__envelope">
+        <div class="envelope__body">
+          <div class="envelope__flap"></div>
+          <div class="envelope__heart">♥</div>
+        </div>
+      </div>
+
+      <h1 class="cover__title">Para você</h1>
+      <p class="cover__subtitle">Abra com carinho 🌸</p>
+
+      <button class="cover__btn" id="openBtn">
+        Abrir minhas cartas ✉️
+      </button>
+    </div>
+  </section>
+
+  <!-- =============================================
+       ÁREA PRINCIPAL (aparece após a capa)
+  ============================================= -->
+  <main class="main" id="main">
+
+    <!-- =============================================
+         MENU DE ABAS (navegação entre seções)
+    ============================================= -->
+    <nav class="tabs" id="tabs">
+
+      <!-- Logotipo M+A no canto esquerdo -->
+      <div class="tabs__logo">
+        <span class="tabs__logo-sigla">M<span class="tabs__logo-plus">+</span>A</span>
+        <span class="tabs__logo-sub">forever</span>
+      </div>
+
+      <!-- Abas de navegação -->
+      <div class="tabs__btns">
+        <button class="tab tab--active" data-tab="letters">
+          <span class="tab__icon">💌</span>
+          <span class="tab__label">Cartinhas</span>
+        </button>
+        <button class="tab" data-tab="gallery">
+          <span class="tab__icon">🌸</span>
+          <span class="tab__label">Nossas Fotos</span>
+        </button>
+        <button class="tab" data-tab="timeline">
+          <span class="tab__icon">✨</span>
+          <span class="tab__label">Nossa História</span>
+        </button>
+      </div>
+
+    </nav>
+
+    <!-- =============================================
+         ABA 1 — CARTINHAS
+    ============================================= -->
+    <section class="tab-content tab-content--active" id="tab-letters">
+
+      <header class="section-header">
+        <h2 class="section-title">Cartinhas pra você 💕</h2>
+        <p class="section-subtitle">Clique em cada envelope para ler</p>
+      </header>
+
+      <div class="cards-grid">
+
+        <!-- CARTA 1 -->
+        <article class="card" onclick="openCard(this)">
+          <div class="card__front">
+            <span class="card__number">01</span>
+            <div class="card__icon">💌</div>
+            <p class="card__hint">Toque para abrir</p>
+          </div>
+          <div class="card__back">
+            <h3 class="card__back-title">Por que eu te amo</h3>
+            <p class="card__back-text">
+              Existem mil razões pelas quais eu te amo, mas a principal delas
+              é simplesmente a forma como você existe. Você é a melhor parte
+              dos meus dias sem esforço nenhum, sem perceber.
+            </p>
+            <span class="card__close" onclick="closeCard(event, this)">✕ Fechar</span>
+          </div>
+        </article>
+
+        <!-- CARTA 2 -->
+        <article class="card" onclick="openCard(this)">
+          <div class="card__front">
+            <span class="card__number">02</span>
+            <div class="card__icon">🌸</div>
+            <p class="card__hint">Toque para abrir</p>
+          </div>
+          <div class="card__back">
+            <h3 class="card__back-title">Você me faz bem</h3>
+            <p class="card__back-text">
+              Do nada você chegou e pintou o mundo de outra cor. Com você
+              aprendi que amor não é complicado ele é aquela calma que
+              sinto quando estou do seu lado.
+            </p>
+            <span class="card__close" onclick="closeCard(event, this)">✕ Fechar</span>
+          </div>
+        </article>
+
+        <!-- CARTA 3 -->
+        <article class="card" onclick="openCard(this)">
+          <div class="card__front">
+            <span class="card__number">03</span>
+            <div class="card__icon">✨</div>
+            <p class="card__hint">Toque para abrir</p>
+          </div>
+          <div class="card__back">
+            <h3 class="card__back-title">Sobre o que aconteceu</h3>
+            <p class="card__back-text">
+              Eu sei que a gente discutiu e talvez algumas coisas tenham sido
+              ditas de uma forma que machucou. Nunca foi minha intenção te
+              magoar ou criar distância entre a gente. Você é muito importante
+              pra mim e a última coisa que eu quero é te ver triste por algo
+              que eu fiz.
+            </p>
+            <span class="card__close" onclick="closeCard(event, this)">✕ Fechar</span>
+          </div>
+        </article>
+
+        <!-- CARTA 4 -->
+        <article class="card" onclick="openCard(this)">
+          <div class="card__front">
+            <span class="card__number">04</span>
+            <div class="card__icon">🌙</div>
+            <p class="card__hint">Toque para abrir</p>
+          </div>
+          <div class="card__back">
+            <h3 class="card__back-title">Meu pedido de desculpas</h3>
+            <p class="card__back-text">
+              Não aquelas desculpas rápidas só para acabar com a discussão,
+              mas uma desculpa sincera. Eu reconheço que poderia ter agido
+              melhor, falado diferente e pensado mais em como você se sentiria.
+              Você merece sempre respeito, carinho e cuidado.
+            </p>
+            <span class="card__close" onclick="closeCard(event, this)">✕ Fechar</span>
+          </div>
+        </article>
+
+        <!-- CARTA 5 -->
+        <article class="card" onclick="openCard(this)">
+          <div class="card__front">
+            <span class="card__number">05</span>
+            <div class="card__icon">🍓</div>
+            <p class="card__hint">Toque para abrir</p>
+          </div>
+          <div class="card__back">
+            <h3 class="card__back-title">O quanto você importa</h3>
+            <p class="card__back-text">
+              Mesmo depois de qualquer discussão, uma coisa nunca muda:
+              o quanto você significa pra mim. Eu amo o seu jeito, a sua
+              risada, a forma como você fala das coisas que gosta. É
+              exatamente por isso que eu não quero perder você por causa
+              de um momento ruim.
+            </p>
+            <span class="card__close" onclick="closeCard(event, this)">✕ Fechar</span>
+          </div>
+        </article>
+
+        <!-- CARTA 6 -->
+        <article class="card" onclick="openCard(this)">
+          <div class="card__front">
+            <span class="card__number">06</span>
+            <div class="card__icon">💫</div>
+            <p class="card__hint">Toque para abrir</p>
+          </div>
+          <div class="card__back">
+            <h3 class="card__back-title">O que eu quero com você</h3>
+            <p class="card__back-text">
+              Eu não quero um relacionamento perfeito. Eu quero um
+              relacionamento verdadeiro com você em que a gente possa
+              errar, conversar, aprender e continuar caminhando juntos.
+              Quero continuar construindo coisas bonitas ao seu lado.
+            </p>
+            <span class="card__close" onclick="closeCard(event, this)">✕ Fechar</span>
+          </div>
+        </article>
+
+      </div><!-- fim .cards-grid -->
+
+      <footer class="section-footer">
+        <p class="section-footer__text">Feito com muito amor só pra você 💗</p>
+        <div class="section-footer__hearts">
+          <span>♥</span><span>♥</span><span>♥</span>
+        </div>
+      </footer>
+
+    </section><!-- fim #tab-letters -->
+
+
+    <!-- =============================================
+         ABA 2 — GALERIA DE FOTOS
+         Para adicionar fotos reais, substitua o src=""
+         de cada <img> pelo caminho da sua foto.
+         Ex: src="fotos/praia.jpg"
+    ============================================= -->
+    <section class="tab-content" id="tab-gallery">
+
+      <header class="section-header">
+        <h2 class="section-title">Nossas Fotos 🌸</h2>
+        <p class="section-subtitle">Momentos que eu guardo no coração</p>
+      </header>
+
+      <div class="gallery-grid">
+
+       <!-- FOTO 1 -->
+<div class="gallery-card">
+  <div class="gallery-card__img-wrap">
+    <img
+      src="img1.jpeg"
+      alt="Nossa foto"
+      class="gallery-card__img"
+    />
+  </div>
+  <div class="gallery-card__info">
+    <p class="gallery-card__msg">✨ Um dos momentos em que eu percebo como sou feliz por ter você comigo.</p>
+    <span class="gallery-card__date">📅 Nosso momento</span>
+  </div>
+</div>
+
+<!-- FOTO 2 -->
+<div class="gallery-card">
+  <div class="gallery-card__img-wrap">
+    <img
+      src="img5.jpeg"
+      alt="Nossa foto"
+      class="gallery-card__img"
+    />
+  </div>
+  <div class="gallery-card__info">
+    <p class="gallery-card__msg">💕 Cada foto nossa guarda um pedaço das coisas lindas que vivemos juntos.</p>
+    <span class="gallery-card__date">📅 Nosso momento</span>
+  </div>
+</div>
+
+<!-- FOTO 3 -->
+<div class="gallery-card">
+  <div class="gallery-card__img-wrap">
+    <img
+      src="img3.jpeg"
+      alt="Nossa foto"
+      class="gallery-card__img"
+    />
+  </div>
+  <div class="gallery-card__info">
+    <p class="gallery-card__msg">🍓 Seu sorriso é uma das coisas que mais iluminam meus dias.</p>
+    <span class="gallery-card__date">📅 Nosso momento</span>
+  </div>
+</div>
+
+<!-- FOTO 4 -->
+<div class="gallery-card">
+  <div class="gallery-card__img-wrap">
+    <img
+      src="img4.jpeg"
+      alt="Nossa foto"
+      class="gallery-card__img"
+    />
+  </div>
+  <div class="gallery-card__info">
+    <p class="gallery-card__msg">🌙 Mesmo nos dias difíceis, lembrar de nós dois me faz ter certeza do quanto você é importante.</p>
+    <span class="gallery-card__date">📅 Nosso momento</span>
+  </div>
+</div>
+
+<!-- FOTO 5 -->
+<div class="gallery-card">
+  <div class="gallery-card__img-wrap">
+    <img
+      src="img2.jpeg"
+      alt="Nossa foto"
+      class="gallery-card__img"
+    />
+  </div>
+  <div class="gallery-card__info">
+    <p class="gallery-card__msg">💫 Eu guardo cada lembrança nossa como algo muito especial.</p>
+    <span class="gallery-card__date">📅 Nosso momento</span>
+  </div>
+</div>
+
+<!-- FOTO 6 -->
+<div class="gallery-card">
+  <div class="gallery-card__img-wrap">
+    <img
+      src="img6.jpeg"
+      alt="Nossa foto"
+      class="gallery-card__img"
+    />
+  </div>
+  <div class="gallery-card__info">
+    <p class="gallery-card__msg">🌸 Independente de qualquer coisa, eu sempre vou valorizar o que a gente tem.</p>
+    <span class="gallery-card__date">📅 Nosso momento</span>
+  </div>
+</div>
+
+</div><!-- fim .gallery-grid -->
+
+</section><!-- fim #tab-gallery -->
+
+
+    <!-- =============================================
+         ABA 3 — LINHA DO TEMPO (2022–2026)
+    ============================================= -->
+    <section class="tab-content" id="tab-timeline">
+
+      <header class="section-header">
+        <h2 class="section-title">Nossa História ✨</h2>
+        <p class="section-subtitle">De 2022 até hoje e além</p>
+      </header>
+
+      <div class="timeline">
+
+        <!-- Linha vertical central -->
+        <div class="timeline__line"></div>
+
+        <!-- ---- 2022 ---- -->
+        <div class="timeline__item timeline__item--left">
+          <div class="timeline__dot">
+            <span>🌱</span>
+          </div>
+          <div class="timeline__card">
+            <span class="timeline__year">2022</span>
+            <h3 class="timeline__title">O começo de tudo</h3>
+            <p class="timeline__text">
+              Foi aqui que tudo começou. O ano em que eu te conheci e
+              percebi que algo especial estava surgindo. Cada detalhe
+              desse início ficou guardado na minha memória.
+            </p>
+            <!-- Cards de fotos do ano — troque o src pela sua foto -->
+            <div class="tl-photos">
+              <div class="tl-photo">
+                <img src="img7.jpeg" alt="Foto 2022" />
+                <p>08/06/22</p>
+              </div>
+              <div class="tl-photo">
+                <img src="img8.jpeg" alt="Foto 2022" />
+                <p>01/12/22</p>
+              </div>/
+            </div>
+          </div>
+        </div>
+
+        <!-- ---- 2023 ---- -->
+        <div class="timeline__item timeline__item--right">
+          <div class="timeline__dot">
+            <span>🌸</span>
+          </div>
+          <div class="timeline__card">
+            <span class="timeline__year">2023</span>
+            <h3 class="timeline__title">Crescendo juntos</h3>
+            <p class="timeline__text">
+              Um ano de descobertas. A gente foi se conhecendo mais,
+              construindo memórias e entendendo o quanto a nossa
+              conexão era real e bonita.
+            </p>
+            <div class="tl-photos">
+              <div class="tl-photo">
+                <img src="img9.jpeg" alt="Foto 2023" />
+                <p>24/08/23</p>
+              </div>
+              <div class="tl-photo">
+                <img src="img10.jpeg" alt="Foto 2023" />
+                <p>24/08/23</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ---- 2024 ---- -->
+        <div class="timeline__item timeline__item--left">
+          <div class="timeline__dot">
+            <span>💕</span>
+          </div>
+          <div class="timeline__card">
+            <span class="timeline__year">2024</span>
+            <h3 class="timeline__title">Momentos inesquecíveis</h3>
+            <p class="timeline__text">
+              Foram tantos momentos que ficaram gravados no coração.
+              Risadas, aventuras, conversas até tarde. Você tornou
+              esse ano muito mais especial.
+            </p>
+            <div class="tl-photos">
+              <div class="tl-photo">
+                <img src="img11.jpeg" alt="Foto 2024" />
+                <p>20/02/24</p>
+              </div>
+              <div class="tl-photo">
+                <img src="img12.jpeg" alt="Foto 2024" />
+                <p>09/02/24</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ---- 2025 ---- -->
+        <div class="timeline__item timeline__item--right">
+          <div class="timeline__dot">
+            <span>🌟</span>
+          </div>
+          <div class="timeline__card">
+            <span class="timeline__year">2025</span>
+            <h3 class="timeline__title">Mais forte do que nunca</h3>
+            <p class="timeline__text">
+              A gente passou por muita coisa e saiu mais forte. Aprendi
+              que amor de verdade não é ausência de conflito — é a
+              vontade de sempre resolver e continuar junto.
+            </p>
+            <div class="tl-photos">
+              <div class="tl-photo">
+                <img src="img14.jpeg" alt="Foto 2025" />
+                <p>14/02/25</p>
+              </div>
+              <div class="tl-photo">
+                <img src="img13.jpeg" alt="Foto 2025" />
+                <p>14/02/25</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ---- 2026 ---- -->
+        <div class="timeline__item timeline__item--left">
+          <div class="timeline__dot timeline__dot--now">
+            <span>💫</span>
+          </div>
+          <div class="timeline__card timeline__card--now">
+            <span class="timeline__year">2026</span>
+            <h3 class="timeline__title">Agora ♥</h3>
+            <p class="timeline__text">
+              Estamos aqui, agora, e eu escolho você todos os dias.
+              O futuro a gente não sabe, mas sei que quero
+              continuar escrevendo essa história ao seu lado.
+            </p>
+            <div class="tl-photos">
+              <div class="tl-photo">
+                <img src="img15.jpeg" alt="Foto 2026" />
+                <p>26/01/26</p>
+              </div>
+              <div class="tl-photo">
+                <img src="img16.jpeg" alt="Foto 2026" />
+                <p>26/01/26</p>
+              </div>
+            </div>
+            <span class="timeline__badge">Hoje 🌸</span>
+          </div>
+        </div>
+
+      </div><!-- fim .timeline -->
+
+    </section><!-- fim #tab-timeline -->
+
+  </main><!-- fim .main -->
+
+
+  <!-- =============================================
+       OVERLAY (fundo escuro ao abrir uma carta)
+  ============================================= -->
+  <div class="overlay" id="overlay" onclick="closeAllCards()"></div>
+
+
+  <!-- =============================================
+       JAVASCRIPT
+  ============================================= -->
+  <script>
+
+    /* -----------------------------------------------
+       PARTÍCULAS FLUTUANTES
+    ----------------------------------------------- */
+    const particleContainer = document.getElementById('particles');
+    const symbols = ['♥', '✿', '✦', '·', '⋆'];
+
+    function createParticle() {
+      const el = document.createElement('span');
+      el.classList.add('particle');
+      el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+      el.style.left = Math.random() * 100 + 'vw';
+      const size = Math.random() * 14 + 8;
+      el.style.fontSize = size + 'px';
+      const duration = Math.random() * 12 + 8;
+      const delay = Math.random() * 8;
+      el.style.animationDuration = duration + 's';
+      el.style.animationDelay = delay + 's';
+      particleContainer.appendChild(el);
+      setTimeout(() => el.remove(), (duration + delay) * 1000);
+    }
+
+    setInterval(createParticle, 600);
+    for (let i = 0; i < 10; i++) createParticle();
+
+
+    /* -----------------------------------------------
+       BOTÃO DA CAPA — abre a área principal
+    ----------------------------------------------- */
+    document.getElementById('openBtn').addEventListener('click', () => {
+      const cover = document.getElementById('cover');
+      const main  = document.getElementById('main');
+
+      cover.classList.add('cover--exit');
+
+      setTimeout(() => {
+        cover.style.display = 'none';
+        main.classList.add('main--visible');
+      }, 700);
+    });
+
+
+    /* -----------------------------------------------
+       SISTEMA DE ABAS
+       Ao clicar numa aba, ativa ela e mostra o conteúdo
+    ----------------------------------------------- */
+    document.querySelectorAll('.tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        const targetId = tab.dataset.tab;
+
+        /* Remove o estado ativo de todas as abas */
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('tab--active'));
+        document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('tab-content--active'));
+
+        /* Ativa a aba clicada e seu conteúdo */
+        tab.classList.add('tab--active');
+        document.getElementById('tab-' + targetId).classList.add('tab-content--active');
+
+        /* Fecha qualquer carta aberta ao trocar de aba */
+        closeAllCards();
+      });
+    });
+
+
+    /* -----------------------------------------------
+       ABRIR CARTA (flip 3D)
+    ----------------------------------------------- */
+    function openCard(card) {
+      if (card.classList.contains('card--open')) return;
+      card.classList.add('card--open');
+      document.getElementById('overlay').classList.add('overlay--visible');
+    }
+
+
+    /* -----------------------------------------------
+       FECHAR CARTA (botão interno)
+    ----------------------------------------------- */
+    function closeCard(event, closeBtn) {
+      event.stopPropagation();
+      closeBtn.closest('.card').classList.remove('card--open');
+      document.getElementById('overlay').classList.remove('overlay--visible');
+    }
+
+
+    /* -----------------------------------------------
+       FECHAR TODAS AS CARTAS (clicando no overlay)
+    ----------------------------------------------- */
+    function closeAllCards() {
+      document.querySelectorAll('.card--open').forEach(c => c.classList.remove('card--open'));
+      document.getElementById('overlay').classList.remove('overlay--visible');
+    }
+
+  </script>
+
+</body>
+</html>
